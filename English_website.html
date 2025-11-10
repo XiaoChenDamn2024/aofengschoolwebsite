@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><!--其实是英文-->
+<head>
+    <meta charset="UTF-16">
+    <meta name="referer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzhou Aofeng School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --accent-color: #3498db;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        
+        /* 导航栏样式 */
+        header {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease-out forwards;
+            animation-delay: 1s;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* 横幅区域 */
+        .hero {
+            background: linear-gradient(#1a5276e6, #ff721ba8), url('https://source.unsplash.com/random/1600x900/?school') no-repeat center center/cover;
+            color: rgb(255, 255, 255);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease-out forwards;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: rgb(134, 245, 255);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 关于学校部分 */
+        .about {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .about-content.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 1;
+        }
+        
+        .about-image:hover::before {
+            opacity: 0.2;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* 新闻部分 */
+        .news {
+            padding: 5rem 0;
+            background-color: var(--light-color);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+        }
+        
+        .news-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .news-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .news-card:hover .news-image::after {
+            opacity: 1;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .news-card:hover .news-title {
+            color: var(--primary-color);
+        }
+        
+        .news-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .read-more::after {
+            content: '→';
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .read-more::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--primary-color);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover::before {
+            transform: translateX(0);
+        }
+        
+        .read-more:hover::after {
+            transform: translateX(5px);
+        }
+        
+        /* 课程部分 */
+        .courses {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+        }
+        
+        .course-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-icon {
+            background-color: var(--primary-color);
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .course-card:hover .course-icon {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+        }
+        
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .course-card:hover .course-title {
+            color: var(--primary-color);
+        }
+        
+        /* 师资部分 */
+        .faculty {
+            padding: 5rem 0;
+            background-color: var(--light-color);
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .faculty-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+        }
+        
+        .faculty-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faculty-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .faculty-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, var(--primary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .faculty-card:hover .faculty-image::after {
+            opacity: 0.3;
+        }
+        
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .faculty-card:hover .faculty-image img {
+            transform: scale(1.1);
+        }
+        
+        .faculty-info {
+            padding: 1.5rem;
+        }
+        
+        .faculty-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .faculty-card:hover .faculty-name {
+            color: var(--primary-color);
+        }
+        
+        .faculty-position {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        /* 联系部分 */
+        .contact {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .contact-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .info-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .info-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .info-item:hover .info-icon {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.2);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .footer-column.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, background-color 0.3s, transform 0.3s;
+            z-index: 999;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header> 
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://bkimg.cdn.bcebos.com/pic/ac4bd11373f082025aafc7c338adecedab64024fad8b?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080" width="100" height="100">
+                    <h1>Fuzhou Aofeng School</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">home</a></li>
+                    <li><a href="#about">about us</a></li>
+                    <li><a href="#news">news</a></li>
+                    <li><a href="#courses">subjects</a></li>
+                    <li><a href="#clubs">clubs</a></li>
+                    <li><a href="#faculty">teachers</a></li>
+                    <li><a href="#contact">contact</a></li>
+                    <li><a href="#developer">about page</a></li>
+                    <li><a href="#warning">warning</a></li>
+                </ul>
+                <div class="hamburger">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 横幅区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="about-image">
+                    <img src="https://nginx-tjq.fznews.com.cn/tjq/site1/pad/pic/202408/12/456d0990-5aee-4e7c-aa08-0fce6e2cce86.png" alt="鳌峰学校校园">
+                    
+                </div>
+        </div>
+        <h1>Cultivate virtue, diligently study, practice earnestly, and think carefully.</h1>
+    </section>
+
+    <!-- 关于学校部分 -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p1>Fuzhou Aofeng School is a public nine-year consistent education school managed by the Education Bureau of Taijiang District, Fuzhou. Construction began in October 2018, with a total investment of approximately 460 million yuan, covering an area of 46.8 mu, and a total construction area of 58,000 square meters.</p1>
+Completed and accepted in May 2020, located at No. 123 Aoxing Road, Taijiang District. The school upholds the motto 'Virtue, Learning, Practice, Thoughtfulness,' adheres to the educational spirit of 'Striving for Excellence, Courageously Climbing Peaks,' and has formed a school culture of 'Discipline, Harmony, Ambition, Progress,' a teaching style of 'Erudition, Rigor, Vivacity, Guidance,' and a learning style of 'Aspiration, Enjoyment in Learning, Independence, Cooperation.'                    <p1></p1>
+                    <p1>The school adopts a 'one-ring E-shaped three-zone' structural layout, currently has 45 teaching classes and 131 faculty members, and is positioned as one of the largest, most beautiful, and most modern schools in Taijiang District.</p1>
+                <div class="about-image">
+                    <img src="https://nginx-tjq.fznews.com.cn/tjq/site1/pad/pic/202408/12/ff7a674d-b22c-4c69-8474-8e0dcd356f5c.png" alt="鳌峰学校校园">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻部分 -->
+    <section class="news" id="news">
+        <div class="container">
+            <h2 class="section-title">News</h2>
+            <div class="news-grid">
+
+                <!--新闻主体部分-->
+
+                <div class="news-card">
+                    <div class="news-content">
+                        <div class="news-date">November 1, 2025</div>
+                        <h3 class="news-title">Happy Relay, Striving Together — Fuzhou Aofeng School First-Year Students Hold a Face-to-Face Relay Race</h3>
+                        <p class="news-excerpt">As energetic young students, full of ambition and vitality; displaying a heroic and vigorous spirit, with youth in full swing. To comprehensively promote the development of campus sports culture, improve students' physical fitness, enhance team awareness and collective honor, cultivate a healthy concept of loving sports and actively exercising, and create a vibrant campus atmosphere, in late October 2025, the first-year students of Fuzhou Aofeng School held a face-to-face relay race on the school stadium during physical training time. All students from the 17 classes of the year participated, showing their vitality in running, fostering spirit through cooperation, and demonstrating the demeanor of Aofeng students.</p>
+                        <a href="https://mp.weixin.qq.com/s/sPbOnU21FpWahqg4kIXlhw" class="read-more">read more(Chinese)</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-content">
+                        <div class="news-date">October 20, 2025</div>
+                        <h3 class="news-title">Good News | Warm congratulations to the students of Aofeng for winning the national championship again!</h3>
+                        <p class="news-excerpt">From October 10 to 16, 2025, the third leg of the National Archery Tour, organized by the Shooting & Archery Administration Center of the General Administration of Sport and the Chinese Archery Association, was grandly held in Tianjin, with 24 teams and 120 athletes from across the country participating. Lin Yuqin, a student from Class 2 of Grade 3 at Fuzhou Aofeng School, representing the Fujian Provincial Archery Team, cooperated with her teammates to win the Women's Recurve Team Championship and third place in the Women's Recurve Team 70m Ranking Round (3×72 arrows). This marks another national championship for Aofeng students following their success in breakdancing. This is a glory and pride for Aofeng, once again demonstrating the exceptional skill and strength of Aofeng students. We express our warm congratulations and highest respect to Lin Yuqin!</p>
+                        <a href="https://mp.weixin.qq.com/s/yBwbob7O3kw-sP2WxWpg9g" class="read-more">read more(Chinese)</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-content">
+                        <div class="news-date">October 19, 2025</div>
+                        <h3 class="news-title">The rejuvenation of a strong nation depends on us; striving to be good youths of the new era — Fuzhou Aofeng School Elementary Department grandly held the Young Pioneers joining ceremony.</h3>
+                        <p class="news-excerpt">Children are the future of the motherland and the hope of the nation. To implement and carry out General Secretary Xi Jinping's important instructions on the work of children and the Young Pioneers, to inherit and promote the glorious traditions of the Young Pioneers, to cultivate the spirit of positivity and progress among Young Pioneers, and to enhance their sense of honor and mission, on the afternoon of October 16, 2025, Fuzhou Aofeng School held a grand ceremony for the second batch of second-grade students from the elementary school to join the Young Pioneers. Secretary Qian Jiang, Vice Principal Guo Bojing, and Chief Young Pioneers Counselor Teacher Huang Lingyue attended the event, and seventh-grade squad leader Zhou Yuhe from the middle school presided over the ceremony.</p>
+                        <a href="https://mp.weixin.qq.com/s/qUxN7u6CFySHVlhq-mbiDw" class="read-more">read more(Chinese)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程部分 -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Subjects</h2>
+            <div class="course-cards">
+                <div class="course-card">
+                    <div class="course-icon">📚</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Basic education curriculum</h3>
+                        <p>According to the national curriculum standards, the focus is on nurturing students, providing education in basic subjects such as Chinese, mathematics, and English, and emphasizing the cultivation of students' fundamental knowledge and skills.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🔬</div>
+                    <div class="course-content">
+                        <h3 class="course-title">STEM</h3>
+                        <p>STEM integrated curriculum cultivates students' innovative thinking and problem-solving abilities.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Arts and Humanities</h3>
+                        <p>Courses in humanities and arts such as music, fine arts, and dance stimulate students' creativity and aesthetic ability.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🏃</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Sports and Health</h3>
+                        <p>A variety of physical education courses and health education activities promote the physical and mental development of students.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--学生社团部分，模块添加时间为2025/11/4/20：44开始构建-->
+
+    <section class="clubs" id="clubs">
+        <div class="container">
+            <h2 class="section-title">Student clubs</h2>
+            <div class="course-cards">
+                <div class="course-card">
+                    <div class="course-icon">🔬</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Information Technology Club</h3>
+                        <p>In order to cultivate students' thinking abilities, interests, and hobbies, an information technology club is established, aiming to enhance students' engineering qualities and problem-solving thinking skills.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Art Club</h3>
+                        <p>Led by several outstanding art teachers, it aims to cultivate students' humanistic thinking, improve their aesthetic standards, and create a colorful school environment and atmosphere.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🚁</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Drone Club</h3>
+                        <p>Committed to providing students who love drone technology and research with abundant learning and practical opportunities.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🏃</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Sports Club</h3>
+                        <p>Interesting sports and colorful competitions aim to uncover students' potential and develop their athletic talents.</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">❄️</div>
+                    <div class="course-content">
+                        <h3 class="course-title">Other Subjects</h3>
+                        <p>Our school has many other clubs aimed at helping students stimulate their interests and clarify their future development directions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资部分 -->
+    <section class="faculty" id="faculty">
+        <div class="container">
+            <h2 class="section-title">Teaching Staff Strength</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://nimg.ws.126.net/?url=http%3A%2F%2Fdingyue.ws.126.net%2F2024%2F0829%2Fe3672a4cj00siygfy00kad200m800etg00it00cj.jpg&thumbnail=660x2147483647&quality=80&type=jpg" alt="照片（其实就是没找到）">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Qian Jiang</h3>
+                        <p class="faculty-position">Secretary</p>
+                        <p>Previously, the school was led by Qian Jiang, who served as both the Party Secretary and the Principal. This year's high school entrance examination saw Aofeng School achieve impressive results, with 25 students admitted to the 'First Three Affiliated Schools,' astonishing the public. In August this year, Fuzhou Aofeng School became the first nine-year consistent education school in Taijiang District; the primary school section was inaugurated, and the first round of student enrollment was successfully completed.</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://nimg.ws.126.net/?url=http%3A%2F%2Fdingyue.ws.126.net%2F2024%2F0829%2F28f06899j00siygg001bgd200u000jzg00it00ci.jpg&thumbnail=660x2147483647&quality=80&type=jpg" alt="照片（其实就是没找到）">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Xie Xianhui</h3>
+                        <p class="faculty-position">Principal / Senior Chinese Language Teacher</p>
+                        <p>He is a selected candidate for the first batch of teaching masters in Fuzhou, a candidate for leading teachers in the Chinese language subject in middle schools of Fujian Province, a leading teacher in the Chinese language subject in Fuzhou's middle schools, and a teaching master in Taijiang District. He has served as a member of the first to fourth Chinese language master studios in Fuzhou's middle schools, and also as the lead of Xie Xianhui Middle School Chinese Language Master Studio in Taijiang District.</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="#" alt="No picture">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Lin Jian</h3>
+                        <p class="faculty-position">Vice Principal</p>
+                        <p>No introduction</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="#" alt="No picture">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Lin Yue</h3>
+                        <p class="faculty-position">Vice Principal</p>
+                        <p>No introduction</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="#" alt="No picture">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 class="faculty-name">Guo Baijing</h3>
+                        <p class="faculty-position">Vice Principal</p>
+                        <p>No introduction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系部分 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>No. 123, Aoxing Road, Taijiang District, Fuzhou City, Fujian Province</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h3>TEL</h3>
+                            <p>+86 0591-87486137</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div>
+                            <h3>Office hours</h3>
+                            <p>Monday to Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 12:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!--开发鸣谢部分，由XiaoChenDamn2024进行神秘的缩进优化-->
+    <section class="developer" id="developer">
+        <div class="container">
+            <h2 class="section-title">Developers and Acknowledgements</h2>
+            <div class="contact-container">
+
+                <div class="contact-info">
+
+                    <div class="info-item">
+
+                        <div class="info-icon">🖥️</div>
+
+                        <div>
+                            <h3>Web Development/Operations</h3>
+                            <p>XiaoChenDamn2024</p>
+                        </div>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <div class="info-icon">🤔</div>
+
+                        <div>
+                            <h3>Acknowledgments (Organization)</h3>
+                            <p>Fuzhou Evening News</p>
+                        </div>
+
+                       
+                        
+                    </div>
+
+                    <div class="info-item">
+
+                         <div class="info-icon">🏫</div>
+
+                        <div>
+                            <h3>Acknowledgments (Individuals and Campus Groups)</h3>
+                            <p>All students of Class 6, Grade 25, with their homeroom teacher Li Yilin</p>
+                        </div>
+
+                    </div>
+
+                    <div class="info-item">
+
+                        <div class="info-icon">☎️</div>
+                        <div>
+                            <h3>Contact Information</h3>
+                            <p>XiaoChenDamn2024<br>WeChat:cs330-900  QQ:2680154850  TEL:+86 15960130307</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--温馨提示-->
+    <section class="warning" id="warning">
+        <div class="container">
+            <h2 class="section-title">Friendly Reminder</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item"><div class="info-icon">⚠️</div>
+                        <div>
+                            <h3>Warning
+                            </h3>
+                            <h3>This webpage was created by our school's students. Please do not use it for official, promotional, or commercial purposes without permission!</h3>
+                        </div>
+                </div></div>
+                    
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">🍪</div>
+                        <div>
+                            <h3>Pancake</h3>
+                            <p>梗体版本网页正在策划中......</p>
+                            <p>校徽无法显示问题正在修复中......</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fuzhou Aofeng School</h3>
+                    <p>Virtue, diligent learning, earnest practice, and careful thinking. We are committed to leading professional growth for teachers, focusing on the comprehensive development of students, and striving to build a prestigious school where 'the school has its characteristics, teachers have their specialties, and students have their talents.'</p>
+                    <div class="social-links">
+                        <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzkxMDE2ODgyNw==&scene=124#wechat_redirect" class="social-icon"><i class="fab fa-weixin"></i></a>
+                        <a href="https://www.douyin.com/user/MS4wLjABAAAACpnRpVb4QYLHOBclsQz-_kISDUB8aE6ErdapQIHrnvk?from_tab_name=main&showTab=post" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#courses">Subjects</a></li>
+                        <li><a href="#faculty">faculty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Admissions Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://bkimg.cdn.bcebos.com/pic/aec379310a55b319105b42cd48a98226cefc17ec?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080">Admissions Brochure</a></li>
+                        <li><a href="https://bkimg.cdn.bcebos.com/pic/aec379310a55b319105b42cd48a98226cefc17ec?x-bce-process=image/format,f_auto/watermark,image_d2F0ZXIvYmFpa2UyNzI,g_7,xp_5,yp_5,P_20/resize,m_lfit,limit_1,h_1080">Application for Admission</a></li>
+                        <li><a href="https://www.fuzhou.gov.cn/zcjd/hygq/202308/t20230829_4664119.htm">Tuition fees standard</a></li>
+                        <li><a href="https://mp.weixin.qq.com/s/pj_AS4qoq3fL9DL37UKYjQ">Campus Tour</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Address: No. 123, Aoxing Road, Taijiang District, Fuzhou City, Fujian Province</li>
+                        <li>TEL: 0591-87486137</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        // 页面加载完成后隐藏加载动画
+        window.addEventListener('load', function() {
+            const loader = document.querySelector('.loader');
+            setTimeout(function() {
+                loader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // 移动端导航菜单切换
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 移动端点击后关闭菜单
+                    if(window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // 滚动触发动画
+        function checkVisibility() {
+            const elements = document.querySelectorAll('.section-title, .about-content, .news-card, .course-card, .faculty-card, .contact-container, .footer-column');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // 初始检查
+        checkVisibility();
+        
+        // 滚动时检查
+        window.addEventListener('scroll', checkVisibility);
+        
+        // 返回顶部按钮显示/隐藏
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // 返回顶部按钮点击事件
+        document.querySelector('.back-to-top').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
